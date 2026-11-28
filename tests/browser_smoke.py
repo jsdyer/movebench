@@ -55,6 +55,16 @@ def main():
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)
+    page.get_by_role('link',name='Compare passenger car registration renewal fees').click()
+    assert page.url.endswith('/vehicle-fees.html')
+    assert page.locator('#fees tbody tr').count() >= 5
+    assert '$7.37 more' in page.locator('#fee-difference').inner_text()
+    page.locator('#fee-from').select_option('New Brunswick')
+    page.locator('#fee-to').select_option('Ontario')
+    assert '$8.17 less' in page.locator('#fee-difference').inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    page.get_by_role('link',name='Use these monthly amounts in your moving worksheet').click()
+    assert page.locator('#scenarios').count() == 1
     assert not errors,errors
     browser.close()
    print('Browser flow, safe rendering, storage and mobile layout passed')

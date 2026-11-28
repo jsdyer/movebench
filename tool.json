@@ -16,6 +16,12 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Your private pay and cost scenarios, with separately labelled Statistics Canada provincial household-spending context."
-  }
+    "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees."
+  },
+  "use_cases": [
+    {
+      "title": "Passenger car registration renewal fees by province",
+      "path": "vehicle-fees.html"
+    }
+  ]
 }

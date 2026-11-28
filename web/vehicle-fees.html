@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Passenger car registration renewal fees by province · Move Bench</title>
+  <meta name="description" content="Compare the actual renewal bill and monthly budget for the same 1,400 kg gasoline car in five Canadian jurisdictions, with links to each official fee schedule.">
+  <link rel="canonical" href="https://coolcode.ca/movebench/vehicle-fees.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Passenger car registration renewal fees by province">
+  <meta property="og:url" content="https://coolcode.ca/movebench/vehicle-fees.html">
+  <link rel="stylesheet" href="./style.css">
+  <meta name="coolcode-tool" content="movebench">
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+  <script type="module" src="./vehicle-fees.mjs"></script>
+</head>
+<body>
+<header>
+  <nav><a class="brand" href="https://coolcode.ca/">COOLCODE</a><a href="./">Move Bench</a></nav>
+  <h1>What does it cost to renew your car registration?</h1>
+  <p class="lede">Compare an ordinary passenger car across five jurisdictions. See the bill at renewal and the amount to set aside each month.</p>
+  <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</header>
+<main>
+  <section class="panel">
+    <h2>A like-for-like renewal</h2>
+    <p>Assume a privately owned gasoline car weighing 1,400 kg empty, under 4,100 kg gross, with a standard plate, an owner under 60 and no outstanding fines. The owner is renewing an existing registration in the same jurisdiction. Amounts are in Canadian dollars. Sources reviewed <time datetime="2026-11-28">November 28, 2026</time>.</p>
+    <div class="table-wrap">
+      <table id="fees">
+        <thead><tr><th>Place</th><th>Renewal bill</th><th>Term</th><th>Budget per month</th><th>Official schedule</th></tr></thead>
+        <tbody>
+          <tr data-place="New Brunswick" data-cents="9800" data-months="12"><th scope="row">New Brunswick</th><td>$98.00</td><td>12 months</td><td>$8.17</td><td><a href="https://www.gnb.ca/en/topic/driving-transportation/registration-inspection/motor-vehicle-registration/fees.html">Private passenger fees</a></td></tr>
+          <tr data-place="Northwest Territories" data-cents="8900" data-months="12"><th scope="row">Northwest Territories</th><td>$89.00</td><td>12 months</td><td>$7.42</td><td><a href="https://www.idmv.inf.gov.nt.ca/Vehicles/Registration/Renew-or-cancel-a-vehicle-registration">Registration terms and fees</a></td></tr>
+          <tr data-place="Nova Scotia" data-cents="17690" data-months="24"><th scope="row">Nova Scotia</th><td>$176.90</td><td>24 months</td><td>$7.37</td><td><a href="https://novascotia.ca/just/Regulations/regs/mvregpmv.htm">Passenger class fees</a> · <a href="https://novascotia.ca/sns/rmv/registration/plate.asp">Renewal cycle</a></td></tr>
+          <tr data-place="Ontario" data-cents="0" data-months="12"><th scope="row">Ontario</th><td>$0.00</td><td>12 months</td><td>$0.00</td><td><a href="https://www.ontario.ca/page/driver-and-vehicle-fees">Plate validation fees</a> · <a href="https://www.ontario.ca/page/licence-plate-renewals">Automatic renewal</a></td></tr>
+          <tr data-place="Prince Edward Island" data-cents="10000" data-months="12"><th scope="row">Prince Edward Island</th><td>$100.00</td><td>12 months</td><td>$8.33</td><td><a href="https://www.princeedwardisland.ca/en/information/transportation-and-infrastructure/motor-vehicle-registration-fees">Private passenger fees</a> · <a href="https://www.princeedwardisland.ca/en/service/renew-a-motor-vehicle-registration-mvr">Renewal requirements</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Divide the renewal bill by the term for a monthly budget. The registry charges the bill for the full term.</p>
+  </section>
+  <section id="compare-fees" class="panel" hidden>
+    <h2>Compare two places</h2>
+    <div class="grid">
+      <div class="field"><label for="fee-from">Current place</label><select id="fee-from"></select></div>
+      <div class="field"><label for="fee-to">Proposed place</label><select id="fee-to"></select></div>
+    </div>
+    <p id="fee-difference" role="status"></p>
+    <a href="./#scenarios">Use these monthly amounts in your moving worksheet</a>
+  </section>
+  <section class="panel">
+    <h2>What changes the price?</h2>
+    <ul>
+      <li><strong>New Brunswick.</strong> The August 1, 2026 schedule charges by unladen curb mass. The example falls in the 1,201–1,400 kg band. The next band costs $117 per year.</li>
+      <li><strong>Northwest Territories.</strong> The example uses the published 12-month adult fee. The registry lists terms from seven to 18 months and a reduced 12-month fee of $45 for ages 60 and over.</li>
+      <li><strong>Nova Scotia.</strong> The regulation lists $88.45 per year for passenger class 2, effective June 1, 2015. A standard passenger plate renews every two years, so its ordinary renewal bill is $176.90.</li>
+      <li><strong>Ontario.</strong> The $0 passenger-car renewal fee took effect March 13, 2022. Eligible plates renew automatically for one year with valid insurance and no outstanding fines or tolls.</li>
+      <li><strong>Prince Edward Island.</strong> The fee page published March 30, 2021 gives a different schedule for hybrids and electric vehicles. The January 2026 renewal instructions require a valid inspection.</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Moving a car into another province</h2>
+    <p>Budget separately for first registration in the destination, a new physical plate, ownership transfer, insurance, inspection, taxes and any agent or service charges that apply. Those costs depend on the vehicle and the transaction. For example, the Northwest Territories handles first registration in person and asks for the previous registration when transferring from another jurisdiction. <a href="https://www.idmv.inf.gov.nt.ca/Vehicles/Registration/Register-a-vehicle-for-the-first-time">First registration in the Northwest Territories</a>.</p>
+    <p>For Alberta, British Columbia, Manitoba, Newfoundland and Labrador, Nunavut, Quebec, Saskatchewan and Yukon, use the registry directly. This edition has verified figures for the five jurisdictions in the table. <a href="https://www.ccmta.ca/en/vehicle-safety">Find all provincial and territorial registries</a>.</p>
+    <p>The fee guide is dated and reviewed by hand. The spending-data date on Move Bench refers to its separate Statistics Canada benchmarks.</p>
+  </section>
+</main>
+<footer><a href="./">Move Bench</a><a href="https://coolcode.ca/carbench/">Compare vehicle energy costs</a><a href="https://coolcode.ca/report/?tool=movebench">Report an issue</a></footer>
+</body></html>
