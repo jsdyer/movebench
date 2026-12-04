@@ -15,3 +15,10 @@
   #fees td:nth-child(3)::before{content:" for "}
   #fees td:nth-child(4)::after{content:" per month"}
 }
+header [data-coolcode-commitments] small{color:#d3e4ec}
+@media(max-width:480px){
+  header:has(+ main #compare-fees){padding-block:.85rem}
+  header:has(+ main #compare-fees) h1{font-size:1.7rem}
+  header:has(+ main #compare-fees) .lede{font-size:1rem;padding:0;margin-bottom:.5rem}
+  header [data-coolcode-commitments]{margin-bottom:0}
+}
