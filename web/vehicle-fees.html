@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Passenger car registration renewal fees by province · Move Bench</title>
-  <meta name="description" content="Compare the actual renewal bill and monthly budget for the same 1,400 kg gasoline car in five Canadian jurisdictions, with links to each official fee schedule.">
+  <title>Car registration renewal fees in Canada · Five places compared · Move Bench</title>
+  <meta name="description" content="What will you pay at renewal? Compare bills, annual costs and official fees for the same car in Ontario, Nova Scotia, New Brunswick, PEI and the Northwest Territories.">
   <link rel="canonical" href="https://coolcode.ca/movebench/vehicle-fees.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Passenger car registration renewal fees by province">
+  <meta property="og:title" content="Car registration renewal fees in Canada · Five places compared">
   <meta property="og:url" content="https://coolcode.ca/movebench/vehicle-fees.html">
   <link rel="stylesheet" href="./style.css">
   <meta name="coolcode-tool" content="movebench">
@@ -18,14 +18,24 @@
 <header>
   <nav><a class="brand" href="https://coolcode.ca/">COOLCODE</a><a href="./">Move Bench</a></nav>
   <h1>What does it cost to renew your car registration?</h1>
-  <p class="lede">Compare an ordinary passenger car across five jurisdictions. See the bill at renewal and the amount to set aside each month.</p>
+  <p class="lede">For the same 1,400 kg gasoline car, an eligible Ontario renewal is free. Nova Scotia charges $176.90 for two years. Compare the cost over the same length of time.</p>
   <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 </header>
 <main>
+  <section id="compare-fees" class="panel" hidden>
+    <h2>Compare two places</h2>
+    <div class="grid">
+      <div class="field"><label for="fee-from">Current place</label><select id="fee-from"></select></div>
+      <div class="field"><label for="fee-to">Proposed place</label><select id="fee-to"></select></div>
+    </div>
+    <p id="fee-difference" role="status"></p>
+    <p class="hint">Existing registration only, in Canadian dollars. Insurance and transfer costs are separate. <a href="#assumptions">Check the assumptions and official fees</a>.</p>
+    <a href="./#scenarios">Use these monthly amounts in your moving worksheet</a>
+  </section>
   <section class="panel">
-    <h2>A like-for-like renewal</h2>
+    <h2 id="assumptions">A like-for-like renewal</h2>
     <p>Assume a privately owned gasoline car weighing 1,400 kg empty, under 4,100 kg gross, with a standard plate, an owner under 60 and no outstanding fines. The owner is renewing an existing registration in the same jurisdiction. Amounts are in Canadian dollars. Sources reviewed <time datetime="2026-11-28">November 28, 2026</time>.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Official fees by place" tabindex="0">
       <table id="fees">
         <thead><tr><th>Place</th><th>Renewal bill</th><th>Term</th><th>Budget per month</th><th>Official schedule</th></tr></thead>
         <tbody>
@@ -38,15 +48,6 @@
       </table>
     </div>
     <p class="hint">Divide the renewal bill by the term for a monthly budget. The registry charges the bill for the full term.</p>
-  </section>
-  <section id="compare-fees" class="panel" hidden>
-    <h2>Compare two places</h2>
-    <div class="grid">
-      <div class="field"><label for="fee-from">Current place</label><select id="fee-from"></select></div>
-      <div class="field"><label for="fee-to">Proposed place</label><select id="fee-to"></select></div>
-    </div>
-    <p id="fee-difference" role="status"></p>
-    <a href="./#scenarios">Use these monthly amounts in your moving worksheet</a>
   </section>
   <section class="panel">
     <h2>What changes the price?</h2>

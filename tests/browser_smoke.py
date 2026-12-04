@@ -58,6 +58,7 @@ def main():
     page.get_by_role('link',name='Compare passenger car registration renewal fees').click()
     assert page.url.endswith('/vehicle-fees.html')
     assert page.locator('#fees tbody tr').count() >= 5
+    assert '$176.90 for 24 months ($88.45/year' in page.locator('#fee-difference').inner_text()
     assert '$7.37 more' in page.locator('#fee-difference').inner_text()
     page.locator('#fee-from').select_option('New Brunswick')
     page.locator('#fee-to').select_option('Ontario')
