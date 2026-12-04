@@ -2,3 +2,16 @@
 @media print{header{background:white;color:#111}header .lede{color:#333}.actions,nav,footer{display:none}body{background:white}.panel{break-inside:avoid;box-shadow:none}.grid{display:block}.metric{background:#eee}input,select{border:0}}
 
 .pair-select{width:auto;max-width:100%}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0}.research-card{border:1px solid var(--line);padding:1rem;border-radius:.5rem}.research-card p:last-child{margin-bottom:0}.research-checklist{display:grid;gap:.8rem;margin:1rem 0}.research-checklist .check-label{align-items:flex-start}.research-checklist input{flex-shrink:0;margin-top:.2rem}@media(max-width:760px){.research-grid{grid-template-columns:1fr}}
+
+.fee-note{display:block;margin:.25rem 0 .6rem;max-width:36rem}
+#compare-fees .field{min-width:0}
+#fees th,#fees td{vertical-align:top}
+@media(max-width:740px){
+  #fees,#fees tbody,#fees tr,#fees th,#fees td{display:block;width:auto}
+  #fees thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #fees tr{padding:.6rem 0;border-bottom:1px solid var(--line)}
+  #fees th,#fees td{padding:.1rem 0;border:0;text-align:left;white-space:normal}
+  #fees td:nth-child(2),#fees td:nth-child(3){display:inline}
+  #fees td:nth-child(3)::before{content:" for "}
+  #fees td:nth-child(4)::after{content:" per month"}
+}

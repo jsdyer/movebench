@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil,tempfile,threading
+import os,shutil,tempfile,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -16,7 +16,7 @@ def main():
   threading.Thread(target=server.serve_forever,daemon=True).start()
   try:
    with sync_playwright() as p:
-    browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':1000})
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'));page=browser.new_page(viewport={'width':1280,'height':1000})
     errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
     page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/')
@@ -57,12 +57,39 @@ def main():
     page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)
     page.get_by_role('link',name='Compare passenger car registration renewal fees').click()
     assert page.url.endswith('/vehicle-fees.html')
-    assert page.locator('#fees tbody tr').count() >= 5
+    rows=page.locator('#fees tbody tr')
+    places=rows.evaluate_all("rows => rows.map(row => row.dataset.place)")
+    assert len(places)==len(set(places))
+    assert {place.split(' · ')[0] for place in places} == {
+     'Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador',
+     'Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island',
+     'Quebec','Saskatchewan','Yukon'
+    }
+    for row in rows.all():
+     cents=int(row.get_attribute('data-cents'))
+     months=int(row.get_attribute('data-months'))
+     assert row.locator('a').first.get_attribute('href').startswith('https://')
+     assert row.locator('td').nth(0).inner_text().endswith(f'${cents/100:.2f}')
+     assert row.locator('td').nth(1).inner_text()==f'{months} months'
+     assert row.locator('td').nth(2).inner_text().endswith(f'${cents/(100*months):.2f}')
     assert '$176.90 for 24 months ($88.45/year' in page.locator('#fee-difference').inner_text()
     assert '$7.37 more' in page.locator('#fee-difference').inner_text()
     page.locator('#fee-from').select_option('New Brunswick')
     page.locator('#fee-to').select_option('Ontario')
     assert '$8.17 less' in page.locator('#fee-difference').inner_text()
+    page.set_viewport_size({'width':320,'height':740})
+    for a,b,expected in [
+     ('Nunavut · highway access','Nunavut · no highway access',['$1.50 less']),
+     ('Newfoundland and Labrador · standard','Newfoundland and Labrador · online',['$0.83 less']),
+     ('British Columbia','Quebec',['$145.45 for 12 months','$217.41','$7.70 more']),
+     ('Alberta','Yukon',['from $102.00','Using the starting price','$5.00 less']),
+     ('Manitoba','Saskatchewan',['$4.25 less','Plate insurance is extra']),
+    ]:
+     page.locator('#fee-from').select_option(a)
+     page.locator('#fee-to').select_option(b)
+     result=page.locator('#fee-difference').inner_text()
+     assert all(fragment in result for fragment in expected),result
+    assert page.locator('#fees').evaluate('table => table.scrollWidth <= table.parentElement.clientWidth')
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     page.get_by_role('link',name='Use these monthly amounts in your moving worksheet').click()
     assert page.locator('#scenarios').count() == 1
