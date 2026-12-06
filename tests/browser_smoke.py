@@ -89,6 +89,17 @@ def main():
      page.locator('#fee-to').select_option(b)
      result=page.locator('#fee-difference').inner_text()
      assert all(fragment in result for fragment in expected),result
+    chart=page.locator('#fee-ranking button')
+    assert chart.count()==len(places)
+    assert chart.first.get_attribute('value')=='Ontario'
+    page.locator('#fee-ranking button[value="Nova Scotia"]').click()
+    assert '$30.55 less per year' in page.locator('#fee-difference').inner_text()
+    page.locator('#swap-fees').click()
+    link=page.locator('#fee-link').get_attribute('href')
+    page.goto(link)
+    assert page.locator('#fee-from').input_value()=='Nova Scotia'
+    assert page.locator('#fee-to').input_value()=='Manitoba'
+    assert '$30.55 more per year' in page.locator('#fee-difference').inner_text()
     assert page.locator('#fees').evaluate('table => table.scrollWidth <= table.parentElement.clientWidth')
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     page.get_by_role('link',name='Use these monthly amounts in your moving worksheet').click()

@@ -22,3 +22,19 @@ header [data-coolcode-commitments] small{color:#d3e4ec}
   header:has(+ main #compare-fees) .lede{font-size:1rem;padding:0;margin-bottom:.5rem}
   header [data-coolcode-commitments]{margin-bottom:0}
 }
+.vehicle-guide h1{max-width:26ch;font-size:clamp(1.8rem,4vw,3.2rem);margin:.4rem 0}
+.plate-label{display:flex;align-items:center;gap:.6rem;color:#ffda83;margin:.5rem 0;font-weight:650}
+#fee-difference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+#fee-difference strong{grid-column:1/-1;background:#e3f4f0;border-left:4px solid var(--accent);padding:.8rem}
+#fee-difference>span{border:1px solid var(--line);padding:.8rem;border-radius:.45rem}
+#fee-difference a{display:block;font-size:.9rem;margin-top:.3rem}
+#fee-ranking{padding:0;list-style:none}
+#fee-ranking button{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr 9rem;align-items:center;gap:1rem;width:100%;background:white;color:var(--ink);border:1px solid transparent;text-align:left;padding:.5rem}
+#fee-ranking strong{text-align:right;font-variant-numeric:tabular-nums}
+#fee-ranking button[aria-pressed=true]{border-color:var(--accent);background:#e3f4f0}
+#fee-ranking button[aria-pressed=true] .bar-fill{background:var(--accent)}
+@media(max-width:42rem){
+  #fee-difference{grid-template-columns:1fr}
+  #fee-ranking button{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem;padding:.4rem}
+  #fee-ranking .bar-track{grid-column:1/-1;grid-row:2}
+}

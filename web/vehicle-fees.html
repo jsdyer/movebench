@@ -3,34 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Car registration fees by province and territory in Canada · Move Bench</title>
-  <meta name="description" content="Compare the cost of renewing the same car in all 10 provinces and 3 territories. See annual and monthly amounts, insurance exclusions and official fee schedules.">
+  <title>Car registration renewal fees by province and territory · Canada</title>
+  <meta name="description" content="Compare Canadian car registration renewal fees in all 13 provinces and territories. See the bill, annual cost, monthly budget and official rates before insurance.">
   <link rel="canonical" href="https://coolcode.ca/movebench/vehicle-fees.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Car registration fees by province and territory in Canada">
+  <meta property="og:description" content="Compare renewal bills and annual costs for the same passenger car across Canada, with links to each registry.">
+  <link rel="icon" href="./plate.svg">
   <meta property="og:url" content="https://coolcode.ca/movebench/vehicle-fees.html">
   <link rel="stylesheet" href="./style.css">
   <meta name="coolcode-tool" content="movebench">
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
   <script type="module" src="./vehicle-fees.mjs"></script>
 </head>
-<body>
+<body class="vehicle-guide">
 <header>
   <nav><a class="brand" href="https://coolcode.ca/">COOLCODE</a><a href="./">Move Bench</a></nav>
-  <h1>What does it cost to renew your car registration?</h1>
-  <p class="lede">For the same 1,400 kg gasoline car, an eligible Ontario renewal is free. Nova Scotia charges $176.90 for two years. Compare the registration portion across all 10 provinces and 3 territories.</p>
+  <p class="plate-label"><img src="./plate.svg" width="64" height="48" alt="">Passenger cars · December 2026 fee guide</p>
+  <h1>Car registration renewal fees by province and territory</h1>
+  <p class="lede">For the same 1,400 kg gasoline car, an eligible Ontario renewal is free. Nova Scotia charges $176.90 for two years, or $88.45 a year. Compare renewal fees before insurance across Canada.</p>
   <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 </header>
 <main>
+  <p><a href="#assumptions">All fees and official sources</a> · <a href="#moving">First registration after moving</a></p>
   <section id="compare-fees" class="panel" hidden>
     <h2>Compare two places</h2>
     <div class="grid">
       <div class="field"><label for="fee-from">Current place</label><select id="fee-from"></select></div>
       <div class="field"><label for="fee-to">Proposed place</label><select id="fee-to"></select></div>
     </div>
-    <p id="fee-difference" role="status"></p>
+    <div class="actions"><button id="swap-fees" class="secondary" type="button">Swap places</button>
+      <a id="fee-link" href="#compare-fees">Link to this comparison</a></div>
+    <div id="fee-difference" role="status"></div>
     <p class="hint">Registration or licence fees in Canadian dollars. Your total at renewal can include insurance and other charges. <a href="#assumptions">Check the assumptions and official fees</a>.</p>
     <a href="./#scenarios">Use these monthly amounts in your moving worksheet</a>
+  </section>
+  <section class="panel" id="annual" hidden>
+    <h2>What a year of registration costs</h2>
+    <p>Each bar covers 12 months so you can compare different renewal periods. Alberta uses its starting price. Select a place to compare it with your current one.</p>
+    <ol id="fee-ranking"></ol>
   </section>
   <section class="panel">
     <h2 id="assumptions">What each registry charges</h2>
@@ -78,7 +89,7 @@
     </ul>
   </section>
   <section class="panel">
-    <h2>Moving a car across a provincial or territorial boundary</h2>
+    <h2 id="moving">Moving a car across a provincial or territorial boundary</h2>
     <p>Budget separately for first registration in the destination, a new physical plate, ownership transfer, insurance, inspection, taxes and any extra agent or service charges. Those costs depend on the vehicle and the transaction. For example, the Northwest Territories handles first registration in person and asks for the previous registration when transferring from another jurisdiction. <a href="https://www.idmv.inf.gov.nt.ca/Vehicles/Registration/Register-a-vehicle-for-the-first-time">First registration in the Northwest Territories</a>.</p>
     <p>The fee guide is dated and reviewed by hand. The spending-data date on Move Bench refers to its separate Statistics Canada benchmarks.</p>
   </section>
