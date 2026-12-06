@@ -1,0 +1,6 @@
+header{background:#102e40;border-color:#ffda83;padding-block:.85rem}
+header h1{font-size:clamp(1.8rem,4vw,2.65rem);margin:.45rem 0}
+header .eyebrow{color:#ffda83;margin:.65rem 0 .2rem}
+header .lede{margin:.4rem 0;max-width:66ch;font-size:1.04rem}
+main{padding-top:1rem}.actions{gap:.6rem;flex-wrap:wrap}
+@media(max-width:36rem){header nav{flex-wrap:wrap;gap:.4rem}.actions button{flex:1 1 10rem}}
