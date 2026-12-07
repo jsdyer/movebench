@@ -89,6 +89,13 @@ def main():
      page.locator('#fee-to').select_option(b)
      result=page.locator('#fee-difference').inner_text()
      assert all(fragment in result for fragment in expected),result
+    page.locator('.fee-shortcuts a[href="#fee-nl"]').click()
+    assert page.locator('#local-answer button').count()==2
+    assert '$80.00' in page.locator('#local-answer').inner_text()
+    page.reload()
+    page.locator('#local-answer button').first.click()
+    assert page.locator('#fee-from').input_value()=='Newfoundland and Labrador · online'
+    page.locator('#fee-from').select_option('Manitoba')
     chart=page.locator('#fee-ranking button')
     assert chart.count()==len(places)
     assert chart.first.get_attribute('value')=='Ontario'

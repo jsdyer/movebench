@@ -84,3 +84,58 @@ compare();
 document.getElementById('compare-fees').hidden = false;
 
 if (location.hash === '#compare-fees') document.querySelector('#compare-fees').scrollIntoView();
+
+// Hash links still reach the full static table when JavaScript is off.
+const shortcuts = document.querySelector('.fee-shortcuts');
+const answer = document.getElementById('local-answer');
+function showLocal() {
+  const active = [...shortcuts.children].find(a => a.hash === location.hash);
+  for (const a of shortcuts.children) a.setAttribute('aria-current', String(a === active));
+  answer.replaceChildren();
+  if (!active) return;
+  const first = document.getElementById(active.hash.slice(1));
+  const name = first.dataset.place.split(' · ')[0];
+  const title = document.createElement('h3');
+  title.textContent = name + ' · renewal before insurance';
+  answer.append(title);
+  for (const [place,fee] of fees) {
+    if (place.split(' · ')[0] !== name) continue;
+    const line = document.createElement('p');
+    const bill = document.createElement('strong');
+    bill.textContent = (fee.starting ? 'From ' : '') + money.format(fee.bill);
+    const variant = place.split(' · ')[1];
+    if (variant) line.append(variant + ' · ');
+    const use = document.createElement('button');
+    use.textContent = 'Compare from ' + place;
+    use.onclick = () => {
+      current.value = place;
+      if (proposed.value === place) proposed.value = place === 'Ontario' ? 'Nova Scotia' : 'Ontario';
+      compare();
+      proposed.focus({preventScroll:true});
+      document.getElementById('compare-fees').scrollIntoView();
+    };
+    const source = fee.source.cloneNode(true);
+    line.append(bill, ' for ' + fee.months + ' months · ' + money.format(fee.monthly*12) +
+      ' per year · ' + money.format(fee.monthly) + ' per month. ', source);
+    answer.append(line, use);
+  }
+  const note = document.getElementById('rule-' + active.hash.slice(5));
+  if (note) {
+    const detail = document.createElement('p');
+    detail.textContent = note.textContent;
+    answer.append(detail);
+  }
+}
+shortcuts.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  showLocal();
+});
+window.addEventListener('popstate', showLocal);
+showLocal();
+if (shortcuts.querySelector('[aria-current=true]')) {
+  // The browser may scroll to the static fee row after module execution.
+  window.addEventListener('load', () => requestAnimationFrame(() => shortcuts.scrollIntoView()), {once:true});
+}

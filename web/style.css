@@ -38,3 +38,10 @@ header [data-coolcode-commitments] small{color:#d3e4ec}
   #fee-ranking button{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem;padding:.4rem}
   #fee-ranking .bar-track{grid-column:1/-1;grid-row:2}
 }
+
+.local-fees h2{font-size:clamp(1.12rem,3vw,1.45rem);margin-top:0}
+.fee-shortcuts{display:flex;flex-wrap:wrap;gap:.35rem;scroll-margin-top:6rem}
+.fee-shortcuts a{display:grid;place-items:center;min-width:2.8rem;min-height:2.8rem;border:1px solid currentColor;border-radius:.35rem;font-weight:700}
+.fee-shortcuts a[aria-current=true]{color:white;background:#086052}
+#local-answer strong{font-size:1.45rem;color:#07534c}
+#fees tr:target{background:#fff1be}
